@@ -82,6 +82,8 @@ Nexora/
 ├── templates/
 │   └── index.html        # Web chat interface
 ├── requirements.txt      # Python dependencies
+├── Dockerfile            # Container image definition
+├── .dockerignore         # Files excluded from Docker build context
 ├── uploads/              # Uploaded source documents
 ├── chroma_db/            # Local Chroma vector database
 ├── data/                 # Local SQLite databases and checkpoints
@@ -160,6 +162,28 @@ Alternatively, run with Uvicorn:
 ```powershell
 uvicorn app:app --host 0.0.0.0 --port 8080 --reload
 ```
+
+### Run with Docker
+
+Build the image from the project root:
+
+```powershell
+docker build -t nexora .
+```
+
+Run the container, providing API keys from the local `.env` file and mounting persistent storage:
+
+```powershell
+docker run --name nexora `
+  --env-file .env `
+  -p 8080:8080 `
+  -v "${PWD}/data:/app/data" `
+  -v "${PWD}/chroma_db:/app/chroma_db" `
+  -v "${PWD}/uploads:/app/uploads" `
+  nexora
+```
+
+Open `http://localhost:8080`. The mounted folders preserve conversation data, document vectors, and uploaded files when the container is stopped or replaced. `.env` and local runtime data are excluded from the Docker build context.
 
 ## Available Models
 
