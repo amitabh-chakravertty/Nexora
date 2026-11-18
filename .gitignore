@@ -225,3 +225,6 @@ data/
 
 # Local VS Code workspace settings
 .vscode/
+
+# Local development test
+test_dev_code.py
