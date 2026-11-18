@@ -1,0 +1,13 @@
+.git/
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+data/
+chroma_db/
+uploads/
+test_dev_code.py
